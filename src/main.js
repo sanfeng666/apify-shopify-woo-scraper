@@ -13,14 +13,15 @@ import { parseStoreTarget } from "./utils/url.js";
 const DEFAULT_SAMPLE_STORES = ["https://woocommerce.com", "https://www.nutribullet.com"];
 
 async function safeCharge(eventName, count = 1) {
-  if (!count || count <= 0) return;
+  if (!count || count <= 0) return { eventChargeLimitReached: false };
   try {
     if (typeof Actor.charge === "function") {
-      await Actor.charge({ eventName, count });
+      return (await Actor.charge({ eventName, count })) || { eventChargeLimitReached: false };
     }
   } catch (err) {
     log.debug(`PPE charge skipped locally (${eventName} x${count}): ${err.message}`);
   }
+  return { eventChargeLimitReached: false };
 }
 
 export function matchesProductFilters(product, filters = {}) {
@@ -129,8 +130,9 @@ export async function runActor() {
     };
 
     let cursor = 0;
+    let budgetExhausted = false;
     const workers = Array.from({ length: Math.min(concurrency, stores.length) }, async () => {
-      while (cursor < stores.length && summary.productsReturned < maxTotalProducts) {
+      while (cursor < stores.length && summary.productsReturned < maxTotalProducts && !budgetExhausted) {
         const rawStore = stores[cursor++];
         try {
           const res = await scrapeStore(rawStore, {
@@ -147,14 +149,18 @@ export async function runActor() {
           const filtered = res.products.filter((p) => matchesProductFilters(p, filters));
           const remaining = maxTotalProducts - summary.productsReturned;
           const batch = filtered.slice(0, Math.max(0, remaining));
-          if (batch.length > 0) {
+          if (batch.length > 0 && !budgetExhausted) {
             summary.productsReturned += batch.length;
             for (const p of batch) {
               summary.byPlatform[p.platform] = (summary.byPlatform[p.platform] || 0) + 1;
             }
             await Actor.pushData(batch);
-            await safeCharge("product-extracted", batch.length);
+            const chargeRes = await safeCharge("product-extracted", batch.length);
             summary.billableEventsCharged += batch.length;
+            if (chargeRes?.eventChargeLimitReached) {
+              budgetExhausted = true;
+              log.info("Max total charge budget reached; stopping store scrape cleanly.");
+            }
           }
         } catch (err) {
           summary.storesFailed++;
@@ -168,6 +174,10 @@ export async function runActor() {
     summary.finishedAt = new Date().toISOString();
     await Actor.setValue("SUMMARY", summary);
     log.info("Shopify & WooCommerce catalog scrape complete", summary);
+    const statusText = `Extracted ${summary.productsReturned} products from ${summary.storesMatched}/${summary.storesRequested} store(s)`;
+    if (typeof Actor.setStatusMessage === "function") {
+      await Actor.setStatusMessage(statusText);
+    }
     await Actor.exit();
   } catch (err) {
     log.exception(err, "Shopify & WooCommerce Scraper failed");
