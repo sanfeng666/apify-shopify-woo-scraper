@@ -1,0 +1,42 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Products Catalog",
+      "transformation": {
+        "fields": [
+          "platform",
+          "storeDomain",
+          "title",
+          "category",
+          "sku",
+          "currency",
+          "price",
+          "compareAtPrice",
+          "discountPercent",
+          "inStock",
+          "variantCount",
+          "productUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "platform": { "label": "Platform", "format": "text" },
+          "storeDomain": { "label": "Store", "format": "text" },
+          "title": { "label": "Product", "format": "text" },
+          "category": { "label": "Category", "format": "text" },
+          "sku": { "label": "SKU", "format": "text" },
+          "currency": { "label": "Currency", "format": "text" },
+          "price": { "label": "Price", "format": "number" },
+          "compareAtPrice": { "label": "Was Price", "format": "number" },
+          "discountPercent": { "label": "Discount %", "format": "number" },
+          "inStock": { "label": "In Stock", "format": "boolean" },
+          "variantCount": { "label": "Variants", "format": "number" },
+          "productUrl": { "label": "URL", "format": "link" }
+        }
+      }
+    }
+  }
+}

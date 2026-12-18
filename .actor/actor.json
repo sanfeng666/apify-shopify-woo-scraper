@@ -1,0 +1,13 @@
+{
+  "actorSpecification": 1,
+  "name": "shopify-woocommerce-products-scraper",
+  "title": "Shopify & WooCommerce Products, Prices & Stock Scraper ($1/1k)",
+  "description": "Fast pure-HTTP catalog, variant, SKU, price, discount & stock scraper for any public Shopify or WooCommerce store. Auto-detects platform (Shopify /products.json + sitemap fallback & WooCommerce Store API v1), zero headless browser overhead, flat $1.00/1k products with no startup fee. Unreachable stores cost $0. MCP & n8n ready.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

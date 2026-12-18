@@ -1,0 +1,9 @@
+{
+  "pricingPerEvent": {
+    "product-extracted": {
+      "eventTitle": "Product extracted",
+      "eventDescription": "Charged per matched product returned from a Shopify or WooCommerce store ($1.00 / 1,000 products). Zero startup fee; unreachable stores cost $0.",
+      "eventPriceUsd": 0.001
+    }
+  }
+}

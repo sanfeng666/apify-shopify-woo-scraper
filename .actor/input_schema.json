@@ -1,0 +1,95 @@
+{
+  "title": "Shopify & WooCommerce Products Scraper Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "stores": {
+      "title": "Store URLs or domains",
+      "type": "array",
+      "description": "List of public Shopify or WooCommerce store domains, collection URLs (`https://store.com/collections/sale`), or product URLs. Platform is auto-detected.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": [
+        "https://woocommerce.com",
+        "https://www.nutribullet.com"
+      ]
+    },
+    "startUrls": {
+      "title": "Start URLs (Apify request list format, optional)",
+      "type": "array",
+      "description": "Optional standard `[{ \"url\": \"https://...\" }]` list merged with `stores`.",
+      "editor": "requestListSources",
+      "default": []
+    },
+    "platform": {
+      "title": "Platform detection mode",
+      "type": "string",
+      "description": "Leave `auto` to automatically detect Shopify vs WooCommerce.",
+      "editor": "select",
+      "enum": ["auto", "shopify", "woocommerce"],
+      "default": "auto"
+    },
+    "collectionHandle": {
+      "title": "Shopify collection handle (optional)",
+      "type": "string",
+      "description": "Optional Shopify collection slug (e.g. `mens-shoes`, `best-sellers`) to scope catalog extraction.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "keyword": {
+      "title": "Product keyword filter (optional)",
+      "type": "string",
+      "description": "Case-insensitive substring filter across product title, vendor, categories, tags, and SKU.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "inStockOnly": {
+      "title": "In-stock products only",
+      "type": "boolean",
+      "description": "Filter out sold-out products.",
+      "default": false
+    },
+    "onSaleOnly": {
+      "title": "Discounted / on-sale products only",
+      "type": "boolean",
+      "description": "Return only products where compare-at/regular price is higher than current price.",
+      "default": false
+    },
+    "minPrice": {
+      "title": "Minimum price (optional)",
+      "type": "number",
+      "description": "Return only products with price >= this number.",
+      "minimum": 0
+    },
+    "maxPrice": {
+      "title": "Maximum price (optional)",
+      "type": "number",
+      "description": "Return only products with price <= this number.",
+      "minimum": 0
+    },
+    "maxProductsPerStore": {
+      "title": "Max products per store",
+      "type": "integer",
+      "description": "Maximum number of products fetched per store.",
+      "default": 25,
+      "minimum": 1,
+      "maximum": 5000
+    },
+    "maxTotalProducts": {
+      "title": "Max total products (budget cap)",
+      "type": "integer",
+      "description": "Hard cap on total returned products across all stores.",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 20000
+    },
+    "concurrency": {
+      "title": "Parallel store concurrency",
+      "type": "integer",
+      "description": "Number of stores scraped concurrently.",
+      "default": 4,
+      "minimum": 1,
+      "maximum": 10
+    }
+  }
+}

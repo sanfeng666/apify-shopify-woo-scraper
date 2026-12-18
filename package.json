@@ -1,0 +1,15 @@
+{
+  "name": "shopify-woocommerce-products-scraper",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Fast pure-HTTP Shopify & WooCommerce Store Products, Variants, Prices, Discounts & Stock Scraper for Apify Store and MCP AI Agents.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node tests/run-tests.mjs",
+    "smoke": "node tests/live-smoke.mjs"
+  },
+  "dependencies": {
+    "apify": "^4.0.0"
+  }
+}
