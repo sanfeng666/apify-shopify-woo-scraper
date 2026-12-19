@@ -6,8 +6,10 @@
     "stores": {
       "title": "Store URLs or domains",
       "type": "array",
-      "description": "List of public Shopify or WooCommerce store domains, collection URLs (`https://store.com/collections/sale`), or product URLs. Platform is auto-detected.",
+      "description": "List of public Shopify or WooCommerce store domains (`allbirds.com`), collection URLs (`https://store.com/collections/sale`), or single product URLs. Platform is auto-detected. Leave empty to run the 2-store built-in sample.",
       "editor": "stringList",
+      "sectionCaption": "Target Stores",
+      "sectionDescription": "Pass any public Shopify or WooCommerce storefront domain, collection URL, or Apify startUrls list.",
       "default": [],
       "prefill": [
         "https://woocommerce.com",
@@ -39,8 +41,10 @@
     "keyword": {
       "title": "Product keyword filter (optional)",
       "type": "string",
-      "description": "Case-insensitive substring filter across product title, vendor, categories, tags, and SKU.",
+      "description": "Case-insensitive substring filter across product title, vendor, categories, tags, and SKU. Filtered-out items are never billed.",
       "editor": "textfield",
+      "sectionCaption": "Catalog Filters (Applied Before Billing)",
+      "sectionDescription": "Narrow results by keyword, stock status, active discount, or price range before paying per returned product.",
       "default": ""
     },
     "inStockOnly": {
@@ -71,6 +75,8 @@
       "title": "Max products per store",
       "type": "integer",
       "description": "Maximum number of products fetched per store.",
+      "sectionCaption": "Limits & Concurrency",
+      "sectionDescription": "Control per-store caps, total budget limits, and parallel request concurrency.",
       "default": 25,
       "minimum": 1,
       "maximum": 5000

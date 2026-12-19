@@ -10,6 +10,25 @@ Fast, pure-HTTP product catalog, variant, pricing, discount, and stock monitor f
 - **Transparent Pay-Per-Event pricing**: **`$0.001` per returned product (`$1.00 / 1,000 products`)**, zero startup fee, and failed/non-store URLs cost `$0`.
 - **Automation & AI Agent ready**: Works natively with Apify MCP (`https://mcp.apify.com`), n8n, Make, Zapier, and scheduled competitor price monitoring.
 
+## Quick Start (Zero Configuration)
+
+Click **Start** with the prefilled sample stores (`https://woocommerce.com` and `https://www.nutribullet.com`) to inspect normalized Shopify and WooCommerce products, variants, SKUs, prices, discounts, and stock status in ~4 seconds.
+
+### Live Public Example Tasks (Run in 1 Click)
+
+- [Shopify & WooCommerce In-Stock Price Monitor](https://apify.com/dreamy_dobsonfly/apify-shopify-woo-scraper/examples/shopify-woocommerce-in-stock-price-monitor)
+- [Shopify Sale & Discounted Products Price Tracker](https://apify.com/dreamy_dobsonfly/apify-shopify-woo-scraper/examples/shopify-sale-discounted-products-price-tracker)
+
+## Supported Store & URL Formats
+
+| Input Format | Example | Behavior |
+| :--- | :--- | :--- |
+| Bare domain | `allbirds.com` | Auto-detects Shopify vs WooCommerce and fetches full catalog |
+| Storefront URL | `https://woocommerce.com` | Auto-detects WooCommerce Store API v1 (`/wp-json/wc/store/v1/products`) |
+| Shopify collection URL | `https://store.com/collections/best-sellers` | Scopes extraction strictly to that collection handle |
+| Single product URL | `https://store.com/products/wool-runners` | Fetches that single product and all variants |
+| Apify `startUrls` | `[{ "url": "https://www.nutribullet.com" }]` | Directly chains with Google Maps or domain finder Actors |
+
 ## What Data Is Extracted Per Product?
 
 | Category | Fields |
@@ -71,11 +90,24 @@ You can also pass standard Apify `startUrls`, a specific Shopify collection URL 
 - **No startup fee**. Empty or unreachable stores cost **$0**.
 - **Automatic budget protection**: Respects `maxTotalProducts` and Apify `maxTotalChargeUsd` (`eventChargeLimitReached`).
 
-## Popular Use Cases & Integrations (MCP, n8n, REST API)
+## Integrations (Apify MCP, n8n, Make, REST API)
 
-- **Competitor Price & Promo Tracking**: Schedule daily runs with `onSaleOnly: true` to catch competitor markdowns, compare-at-price changes, and restocks.
-- **Dropshipping & Brand Catalog Sync**: Normalize Shopify and WooCommerce catalogs into one identical JSON schema for Google Sheets, Airtable, Postgres, or BigQuery.
-- **AI Shopping & Research Agents (Apify MCP)**: Connect `https://mcp.apify.com/?actors=dreamy_dobsonfly/apify-shopify-woo-scraper` to query live store pricing and availability directly from Claude Desktop or Cursor.
+### Apify MCP Server (Claude Desktop / Cursor / AI Shopping Agents)
+
+```json
+{
+  "mcpServers": {
+    "apify-shopify-woo-scraper": {
+      "url": "https://mcp.apify.com/?actors=dreamy_dobsonfly/apify-shopify-woo-scraper",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}
+```
+
+### REST API Quickstart (cURL)
 
 ```bash
 curl -X POST "https://api.apify.com/v2/acts/dreamy_dobsonfly~apify-shopify-woo-scraper/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN" \
@@ -86,6 +118,17 @@ curl -X POST "https://api.apify.com/v2/acts/dreamy_dobsonfly~apify-shopify-woo-s
     "maxProductsPerStore": 25
   }'
 ```
+
+### Popular Use Cases
+
+- **Competitor Price & Promo Tracking**: Schedule daily runs in n8n or Make with `onSaleOnly: true` to catch competitor markdowns, compare-at-price changes, and restocks.
+- **Dropshipping & Brand Catalog Sync**: Normalize Shopify and WooCommerce catalogs into one identical JSON schema for Google Sheets, Airtable, Postgres, or BigQuery.
+- **E-commerce Research & AI Agents**: Feed structured variant pricing, SKUs, images, and stock availability straight into LLMs via Apify MCP.
+
+## Limitations & Edge Cases
+
+- Stores behind password walls, custom headless storefronts that disable both `/products.json` and `/sitemap_products_1.xml`, or WooCommerce installs with `/wp-json/wc/store/` blocked return `0` products and cost **$0**.
+- Variant-level SKU and stock flags depend on what the storefront's public API exposes; when Shopify falls back to `sitemap_products_1.xml`, only URL/title/image metadata is returned.
 
 ## FAQ
 

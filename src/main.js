@@ -83,6 +83,17 @@ export async function scrapeStore(rawStore, opts = {}) {
   return { matched: false, products: [] };
 }
 
+export function coerceStoreList(val) {
+  if (Array.isArray(val)) return val;
+  if (typeof val === "string" && val.trim()) {
+    return val
+      .split(/[\n,;]+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+  }
+  return [];
+}
+
 export async function runActor() {
   await Actor.init();
   try {
@@ -94,8 +105,10 @@ export async function runActor() {
     }
 
     const rawStores = [
-      ...(Array.isArray(input.stores) ? input.stores : []),
-      ...(Array.isArray(input.startUrls) ? input.startUrls : []),
+      ...coerceStoreList(input.stores),
+      ...coerceStoreList(input.startUrls),
+      ...coerceStoreList(input.store),
+      ...coerceStoreList(input.url),
     ];
     const stores = rawStores.length > 0 ? rawStores : DEFAULT_SAMPLE_STORES;
     const platform = ["auto", "shopify", "woocommerce"].includes(input.platform) ? input.platform : "auto";

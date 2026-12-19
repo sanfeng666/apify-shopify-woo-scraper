@@ -5,6 +5,8 @@
   "description": "Fast pure-HTTP product catalog, variant, SKU, price, discount & stock scraper for Shopify and WooCommerce stores. Auto-detects platform with zero browser overhead. Flat $1.00/1k products, no startup fee, failed stores free ($0). Ideal for price monitoring, n8n & MCP.",
   "version": "1.0",
   "buildTag": "latest",
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 1024,
   "input": "./input_schema.json",
   "output": "./output_schema.json",
   "storages": {

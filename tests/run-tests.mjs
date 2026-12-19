@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { parseShopifySitemapProducts } from "../src/adapters/shopify.js";
 import { normalizeWooProduct } from "../src/adapters/woocommerce.js";
-import { matchesProductFilters } from "../src/main.js";
+import { coerceStoreList, matchesProductFilters } from "../src/main.js";
 import { computeDiscountPercent, fromMinorUnit, stripHtml } from "../src/utils/text.js";
 import { assertSafeHttpUrl, parseStoreTarget } from "../src/utils/url.js";
 
@@ -93,6 +93,7 @@ await test("Product filters enforce keyword, stock, sale & price range", () => {
   assert.equal(matchesProductFilters(p, { keyword: "runner", inStockOnly: true, onSaleOnly: true, minPrice: 50, maxPrice: 100 }), true);
   assert.equal(matchesProductFilters(p, { minPrice: 120 }), false);
   assert.equal(matchesProductFilters({ ...p, inStock: false }, { inStockOnly: true }), false);
+  assert.deepEqual(coerceStoreList("allbirds.com, woocommerce.com"), ["allbirds.com", "woocommerce.com"]);
 });
 
 console.log(`\nAll ${passed} tests passed!`);

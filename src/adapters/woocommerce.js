@@ -6,20 +6,36 @@ const HEADERS = {
   "Accept-Language": "en-US,en;q=0.9",
 };
 
-async function fetchJson(url, timeoutMs = 12_000) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const resp = await fetch(url, { headers: HEADERS, signal: controller.signal, redirect: "follow" });
-    if (!resp.ok) return { ok: false, status: resp.status, data: null, totalPages: 0 };
-    const data = await resp.json();
-    const totalPages = Number(resp.headers.get("x-wp-totalpages") || 0);
-    return { ok: true, status: resp.status, data, totalPages };
-  } catch (err) {
-    return { ok: false, status: 0, data: null, totalPages: 0, error: err?.message };
-  } finally {
-    clearTimeout(timer);
+async function fetchJson(url, timeoutMs = 12_000, retries = 2) {
+  let lastStatus = 0;
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const resp = await fetch(url, { headers: HEADERS, signal: controller.signal, redirect: "follow" });
+      lastStatus = resp.status;
+      if ((resp.status === 429 || resp.status === 502 || resp.status === 503 || resp.status === 504) && attempt < retries) {
+        const retryAfterSec = Number(resp.headers.get("retry-after"));
+        const delayMs =
+          Number.isFinite(retryAfterSec) && retryAfterSec > 0
+            ? Math.min(4000, retryAfterSec * 1000)
+            : 600 * (attempt + 1);
+        await resp.body?.cancel?.();
+        await new Promise((r) => setTimeout(r, delayMs));
+        continue;
+      }
+      if (!resp.ok) return { ok: false, status: resp.status, data: null, totalPages: 0 };
+      const data = await resp.json();
+      const totalPages = Number(resp.headers.get("x-wp-totalpages") || 0);
+      return { ok: true, status: resp.status, data, totalPages };
+    } catch (err) {
+      if (attempt === retries) return { ok: false, status: lastStatus, data: null, totalPages: 0, error: err?.message };
+      await new Promise((r) => setTimeout(r, 600 * (attempt + 1)));
+    } finally {
+      clearTimeout(timer);
+    }
   }
+  return { ok: false, status: lastStatus, data: null, totalPages: 0 };
 }
 
 export function normalizeWooProduct(p, storeHost) {

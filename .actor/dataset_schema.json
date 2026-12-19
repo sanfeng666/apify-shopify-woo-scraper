@@ -1,6 +1,37 @@
 {
   "actorSpecification": 1,
-  "fields": {},
+  "fields": {
+    "type": "object",
+    "properties": {
+      "productId": { "type": "string", "description": "Unique product identifier (platform:storeDomain:id)." },
+      "platform": { "type": "string", "description": "Detected store platform: shopify or woocommerce." },
+      "storeDomain": { "type": "string", "description": "Normalized storefront hostname." },
+      "handle": { "type": ["string", "null"], "description": "Product URL slug/handle." },
+      "title": { "type": "string", "description": "Product title." },
+      "vendor": { "type": ["string", "null"], "description": "Brand or vendor name." },
+      "category": { "type": ["string", "null"], "description": "Primary product category or type." },
+      "categories": { "type": "array", "items": { "type": "string" }, "description": "All product categories." },
+      "tags": { "type": "array", "items": { "type": "string" }, "description": "Product tags." },
+      "sku": { "type": ["string", "null"], "description": "Primary SKU." },
+      "currency": { "type": "string", "description": "Store ISO currency code." },
+      "price": { "type": ["number", "null"], "description": "Minimum active selling price." },
+      "maxPrice": { "type": ["number", "null"], "description": "Maximum variant price." },
+      "compareAtPrice": { "type": ["number", "null"], "description": "Original pre-discount regular price if on sale." },
+      "discountPercent": { "type": ["number", "null"], "description": "Computed percentage discount when compareAtPrice > price." },
+      "onSale": { "type": "boolean", "description": "Whether the product is currently discounted." },
+      "inStock": { "type": "boolean", "description": "Whether at least one variant is available in stock." },
+      "variantCount": { "type": "integer", "description": "Total number of product variants." },
+      "variants": { "type": "array", "description": "Detailed variant list with SKU, price, and stock status." },
+      "imageUrl": { "type": ["string", "null"], "description": "Primary product image URL." },
+      "images": { "type": "array", "items": { "type": "string" }, "description": "Up to 10 product image URLs." },
+      "averageRating": { "type": ["number", "null"], "description": "Average customer rating when exposed (WooCommerce)." },
+      "reviewCount": { "type": ["integer", "null"], "description": "Customer review count when exposed." },
+      "productUrl": { "type": "string", "description": "Canonical public product URL." },
+      "descriptionText": { "type": ["string", "null"], "description": "Clean plain-text product description." },
+      "publishedAt": { "type": ["string", "null"], "description": "ISO timestamp when published." },
+      "updatedAt": { "type": ["string", "null"], "description": "ISO timestamp when last updated." }
+    }
+  },
   "views": {
     "overview": {
       "title": "Products Catalog",
