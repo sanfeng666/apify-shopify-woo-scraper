@@ -18,6 +18,10 @@ Click **Start** with the prefilled sample stores (`https://woocommerce.com` and 
 
 - [Shopify & WooCommerce In-Stock Price Monitor](https://apify.com/dreamy_dobsonfly/apify-shopify-woo-scraper/examples/shopify-woocommerce-in-stock-price-monitor)
 - [Shopify Sale & Discounted Products Price Tracker](https://apify.com/dreamy_dobsonfly/apify-shopify-woo-scraper/examples/shopify-sale-discounted-products-price-tracker)
+- [WooCommerce Store Products, Prices & Stock API](https://apify.com/dreamy_dobsonfly/apify-shopify-woo-scraper/examples/woocommerce-store-products-prices-stock-api)
+- [Shopify DTC Brand Catalog, SKUs & Variants Extractor](https://apify.com/dreamy_dobsonfly/apify-shopify-woo-scraper/examples/shopify-dtc-brand-catalog-sku-variants-extractor)
+- [Shopify Collection URL Products & Price Scraper](https://apify.com/dreamy_dobsonfly/apify-shopify-woo-scraper/examples/shopify-collection-url-products-price-scraper)
+- [Shopify & WooCommerce Under-$50 Product Finder](https://apify.com/dreamy_dobsonfly/apify-shopify-woo-scraper/examples/shopify-woocommerce-under-50-product-finder)
 
 ## Supported Store & URL Formats
 
